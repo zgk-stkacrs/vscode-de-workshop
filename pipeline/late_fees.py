@@ -41,7 +41,10 @@ def fees_by_customer(rentals):
     for rental in rentals:
         fee = days_late(rental) * LATE_FEE_PER_DAY
         name = rental["customer_name"]
-        fees[name] = fee
+        if name in fees:
+            fees[name] += fee
+        else:
+            fees[name] = fee
     return fees
 
 
